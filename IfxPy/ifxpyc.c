@@ -927,7 +927,7 @@ static PyObject *_python_IfxPy_register_smart_trigger_helper(PyObject *self,
         return NULL;
       }
 
-      objectSize = PyUnicode_GET_DATA_SIZE(tableNameObj);
+      objectSize = PyUnicode_GET_LENGTH(tableNameObj);
       tableName = (SQLWCHAR *)malloc((int)objectSize * sizeof(SQLWCHAR) +
                                      sizeof(SQLWCHAR));
       if (tableName == NULL) {
@@ -951,7 +951,7 @@ static PyObject *_python_IfxPy_register_smart_trigger_helper(PyObject *self,
                         "statement must be a string or unicode");
         return NULL;
       }
-      objectSize = PyUnicode_GET_DATA_SIZE(ownerNameObj);
+      objectSize = PyUnicode_GET_LENGTH(ownerNameObj);
       ownerName = (SQLWCHAR *)malloc((int)objectSize * sizeof(SQLWCHAR) +
                                      sizeof(SQLWCHAR));
       if (ownerName == NULL) {
@@ -975,7 +975,7 @@ static PyObject *_python_IfxPy_register_smart_trigger_helper(PyObject *self,
                         "statement must be a string or unicode");
         return NULL;
       }
-      objectSize = PyUnicode_GET_DATA_SIZE(dbNameObj);
+      objectSize = PyUnicode_GET_LENGTH(dbNameObj);
       dbName = (SQLWCHAR *)malloc((int)objectSize * sizeof(SQLWCHAR) +
                                   sizeof(SQLWCHAR));
       if (dbName == NULL) {
@@ -998,7 +998,7 @@ static PyObject *_python_IfxPy_register_smart_trigger_helper(PyObject *self,
                         "statement must be a string or unicode");
         return NULL;
       }
-      objectSize = PyUnicode_GET_DATA_SIZE(sqlQueryObj);
+      objectSize = PyUnicode_GET_LENGTH(sqlQueryObj);
       sqlQuery = (SQLWCHAR *)malloc((int)objectSize * sizeof(SQLWCHAR) +
                                     sizeof(SQLWCHAR));
       if (sqlQuery == NULL) {
@@ -1022,7 +1022,7 @@ static PyObject *_python_IfxPy_register_smart_trigger_helper(PyObject *self,
                         "Statement must be a string or unicode");
         return NULL;
       }
-      objectSize = PyUnicode_GET_DATA_SIZE(labelObj);
+      objectSize = PyUnicode_GET_LENGTH(labelObj);
       label = (SQLWCHAR *)malloc((int)objectSize * sizeof(SQLWCHAR) +
                                  sizeof(SQLWCHAR));
       if (label == NULL) {
@@ -2038,7 +2038,7 @@ static PyObject *getSQLWCharAsPyUnicodeObject(SQLWCHAR *sqlwcharData,
 
   if (maxuniValue <= 65536) {
     /* this is UCS2 python.. nothing to do really */
-    return PyUnicode_FromUnicode((Py_UNICODE *)sqlwcharData,
+    return PyUnicode_FromWideChar((Py_UNICODE *)sqlwcharData,
                                  sqlwcharBytesLen / sizeof(SQLWCHAR));
   }
 
@@ -2075,7 +2075,7 @@ static SQLWCHAR *getUnicodeDataAsSQLWCHAR(PyObject *pyobj, int *isNewBuffer)
   Py_ssize_t nCharLen = 0;
 
   *isNewBuffer = 0;
-  nCharLen = PyUnicode_GET_SIZE(pyobj);
+  nCharLen = PyUnicode_GET_LENGTH(pyobj);
 
   pNewBuffer = (SQLWCHAR *)ALLOC_N(SQLWCHAR, nCharLen + 1);
   if (pNewBuffer != NULL) {

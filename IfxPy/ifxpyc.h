@@ -83,7 +83,7 @@ typedef int Py_ssize_t;
 #define StringOBJ_FromASCII(str) PyUnicode_DecodeASCII(str, strlen(str), NULL)
 #define PyString_Check           PyUnicode_Check
 #define StringObj_Format         PyUnicode_Format
-#define StringObj_Size           PyUnicode_GET_SIZE
+#define StringObj_Size           PyUnicode_GET_LENGTH
 #define MOD_RETURN_ERROR         NULL
 #define MOD_RETURN_VAL(mod)      mod
 #define INIT_IfxPy               PyInit_IfxPy
